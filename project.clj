@@ -25,10 +25,10 @@
                          [org.slf4j/jcl-over-slf4j "2.0.17"]
                          [compojure "1.7.1"]
                          [lambdaisland/uri "1.19.155"]
-                         [ring/ring-core "1.15.5"]
-                         [ring/ring-jetty-adapter "1.15.5"]
-                         [ring/ring-devel "1.15.5"]
-                         ; ring-core 1.15.5 requires ring-codec 1.3.0 (form-decode-map);
+                         [ring/ring-core "1.15.6"]
+                         [ring/ring-jetty-adapter "1.15.6"]
+                         [ring/ring-devel "1.15.6"]
+                         ; ring-core 1.15.6 requires ring-codec 1.3.0 (form-decode-map);
                          ; pin it so compojure's transitive 1.2.0 doesn't win resolution
                          [ring/ring-codec "1.3.0"]
                          [ring-cors "0.1.13"]
@@ -58,9 +58,12 @@
                          [instaparse "1.5.0"]
 
                          [com.squareup.okhttp3/okhttp "4.12.0"]
-                         [com.fasterxml.jackson.core/jackson-annotations "2.18.8"]
-                         [com.fasterxml.jackson.core/jackson-core "2.18.8"]
-                         [com.fasterxml.jackson.core/jackson-databind "2.18.8"]]
+                         [com.fasterxml.jackson.core/jackson-annotations "2.18.12"]
+                         [com.fasterxml.jackson.core/jackson-core "2.18.12"]
+                         [com.fasterxml.jackson.core/jackson-databind "2.18.12"]
+
+                         ; ring-swagger -> json-schema-validator transitive dependency (CVE-2026-102554)
+                         [com.google.guava/guava "33.8.0-jre"]]
   :dependencies [[org.clojure/clojure]
                  [org.clojure/core.memoize]
                  [cheshire]
@@ -123,8 +126,8 @@
                                    [clj-http-fake "1.0.4"]
                                    [net.java.dev.jna/jna "5.17.0"]
                                    [io.swagger.parser.v3/swagger-parser "2.1.25"]
-                                   [com.fasterxml.jackson.dataformat/jackson-dataformat-yaml "2.18.8"]
-                                   [com.fasterxml.jackson.core/jackson-annotations "2.18.8"]
+                                   [com.fasterxml.jackson.dataformat/jackson-dataformat-yaml "2.18.12"]
+                                   [com.fasterxml.jackson.core/jackson-annotations "2.18.12"]
                                    [nubank/matcher-combinators "3.9.1"]
                                    [lambdaisland/kaocha "1.91.1392"]]
                     :jvm-opts ["-Dlog4j.configurationFile=test/resources/log4j2.properties" "-Dconf=ci-configuration/konfo-backend.edn"]
